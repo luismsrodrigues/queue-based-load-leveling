@@ -1,0 +1,25 @@
+name: queue-based-load-leveling
+
+services:
+  database-postgresql:
+    image: postgres
+    restart: always
+    environment:
+      POSTGRES_DB: example
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    ports:
+      - '5432:5432'
+    volumes:
+      - docker-postgres:/var/lib/postgresql
+
+  redis:
+    image: redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - docker-redis:/data
+
+volumes:
+  docker-postgres:
+  docker-redis:

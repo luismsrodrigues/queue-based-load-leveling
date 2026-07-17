@@ -1,0 +1,31 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "import", "unicorn"],
+  "env": {
+    "node": true,
+    "jest": true
+  },
+  "ignorePatterns": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/*.d.ts",
+    "**/*.js",
+    "**/*.mjs",
+    ".pnp.*",
+    ".yarn/**"
+  ],
+  "rules": {
+    "curly": "error",
+    "@typescript-eslint/consistent-type-exports": "error",
+    "@typescript-eslint/promise-function-async": "error",
+    "@typescript-eslint/prefer-return-this-type": "error",
+    "@typescript-eslint/prefer-reduce-type-parameter": "error",
+    "@typescript-eslint/prefer-optional-chain": "error",
+    "@typescript-eslint/no-unnecessary-boolean-literal-compare": "error",
+    "no-unused-vars": ["warn", { "argsIgnorePattern": "^_" }],
+    "import/no-duplicates": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-assertion": "warn",
+    "typescript/no-non-null-asserted-optional-chain": "warn"
+  }
+}
